@@ -19,6 +19,8 @@ import AdminMenuPage from './admin/AdminMenuPage'
 import AdminReservationsPage from './admin/AdminReservationsPage'
 import AdminGalleryPage from './admin/AdminGalleryPage'
 import AdminSettingsPage from './admin/AdminSettingsPage'
+import AdminLoginPage from './admin/AdminLoginPage'
+import ProtectedAdmin from './admin/ProtectedAdmin'
 import NotFoundPage from './pages/NotFoundPage'
 
 function PublicLayout() {
@@ -37,11 +39,12 @@ function PublicLayout() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/admin" element={<AdminLayout><ScrollToTop /><OverviewPage /></AdminLayout>} />
-      <Route path="/admin/menu" element={<AdminLayout><AdminMenuPage /></AdminLayout>} />
-      <Route path="/admin/reservations" element={<AdminLayout><AdminReservationsPage /></AdminLayout>} />
-      <Route path="/admin/gallery" element={<AdminLayout><AdminGalleryPage /></AdminLayout>} />
-      <Route path="/admin/settings" element={<AdminLayout><AdminSettingsPage /></AdminLayout>} />
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/admin" element={<ProtectedAdmin><AdminLayout><ScrollToTop /><OverviewPage /></AdminLayout></ProtectedAdmin>} />
+      <Route path="/admin/menu" element={<ProtectedAdmin><AdminLayout><AdminMenuPage /></AdminLayout></ProtectedAdmin>} />
+      <Route path="/admin/reservations" element={<ProtectedAdmin><AdminLayout><AdminReservationsPage /></AdminLayout></ProtectedAdmin>} />
+      <Route path="/admin/gallery" element={<ProtectedAdmin><AdminLayout><AdminGalleryPage /></AdminLayout></ProtectedAdmin>} />
+      <Route path="/admin/settings" element={<ProtectedAdmin><AdminLayout><AdminSettingsPage /></AdminLayout></ProtectedAdmin>} />
       <Route path="*" element={<PublicLayout />} />
     </Routes>
   )

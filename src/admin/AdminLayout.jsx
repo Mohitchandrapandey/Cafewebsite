@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { NavLink, Link } from 'react-router-dom'
-import { LayoutDashboard, UtensilsCrossed, CalendarCheck, Images, Settings, ExternalLink, Menu as MenuIcon, X } from 'lucide-react'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
+import { LayoutDashboard, UtensilsCrossed, CalendarCheck, Images, Settings, ExternalLink, LogOut, Menu as MenuIcon, X } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 
 const nav = [
@@ -14,7 +14,20 @@ const nav = [
 export default function AdminLayout({ children }) {
   const { settings, reservations } = useStore()
   const [open, setOpen] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
+  const navigate = useNavigate()
   const pending = reservations.filter((r) => r.status === 'pending').length
+
+  async function handleLogout() {
+    setLogoutError('')
+    try {
+      const response = await fetch('/api/admin/logout', { method: 'POST' })
+      if (!response.ok) throw new Error('Could not sign out. Please try again.')
+      navigate('/admin/login', { replace: true })
+    } catch (error) {
+      setLogoutError(error.message)
+    }
+  }
 
   return (
     <div className="flex min-h-screen bg-cream">
@@ -48,10 +61,16 @@ export default function AdminLayout({ children }) {
 
       {/* Content */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-cocoa/10 bg-cream/90 px-4 backdrop-blur sm:px-8">
-          <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open sidebar"><MenuIcon size={24} /></button>
-          <p className="text-sm text-cocoa/60">Admin Dashboard</p>
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-cocoa/10 bg-cream/90 px-4 backdrop-blur sm:px-8">
+          <div className="flex items-center gap-4">
+            <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open sidebar"><MenuIcon size={24} /></button>
+            <p className="text-sm text-cocoa/60">Admin Dashboard</p>
+          </div>
+          <button onClick={handleLogout} className="flex items-center gap-2 text-sm text-cocoa/70 transition hover:text-cocoa">
+            <LogOut size={16} /> Sign out
+          </button>
         </header>
+        {logoutError && <p role="alert" className="px-4 pt-3 text-sm text-red-700 sm:px-8">{logoutError}</p>}
         <main className="min-w-0 flex-1 p-4 sm:p-8">{children}</main>
       </div>
     </div>

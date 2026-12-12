@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { LockKeyhole, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Logo from './Logo'
 
@@ -43,6 +43,10 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          <Link to="/admin/login" aria-label="Admin sign in" title="Admin sign in"
+            className={`transition-colors hover:text-olive ${overHero ? 'text-cream/90' : 'text-cocoa/80'}`}>
+            <LockKeyhole size={18} />
+          </Link>
           <Link to="/reservation" className={overHero ? 'btn-light' : 'btn-primary'}>
             Reserve a Table
           </Link>
@@ -72,6 +76,9 @@ export default function Navbar() {
                     {l.label}
                   </NavLink>
                 ))}
+                <Link to="/admin/login" className="flex items-center gap-2 text-base font-medium text-cocoa">
+                  <LockKeyhole size={17} /> Admin sign in
+                </Link>
                 <Link to="/reservation" className="btn-primary mt-2">Reserve a Table</Link>
               </div>
             </div>
